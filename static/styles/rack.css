@@ -23,6 +23,8 @@ li, ul {
     --color-borde-ocupada: #68449A;
     --color-noDisponible: #E9ECEF;
     --color-borde-noDisponible: #adb5bd;
+    --color-boton: #16A34A;
+    --color-boton-hover: #15803D;
 }
 
 /* Estilos pagina principal*/
@@ -65,9 +67,13 @@ li, ul {
     font-family: "Inter", sans-serif;
     font-weight: bold;
     color: var(--color-texto);
-    border: 2px solid var(--color-bordes);
+    border: 2px solid var(--color-titulos-fondo);
     border-radius: 0.5rem;
-    padding: 0.5rem;
+    overflow: hidden;
+}
+
+.lista-general {
+    margin: 0.5rem;
 }
 
 .lista-general ul{
@@ -77,8 +83,12 @@ li, ul {
     font-size: 0.6rem;
 }
 
-.icono-cajas {
+.icono-subtitulo {
     width: 1rem;
+}
+
+.icono-cajas {
+    width: 1.3rem;
 }
 
 .icono-titulo {
@@ -91,7 +101,9 @@ li, ul {
     gap: 0.5rem;
     font-size: 0.8rem;
     text-align: center;
-    margin-bottom: 0.5rem;
+    background: var(--color-titulos-fondo);
+    color: #FFF;
+    padding: 0.3rem 0;
 }
 
 .info-rack {
@@ -100,9 +112,9 @@ li, ul {
     font-family: "Inter", sans-serif;
     font-weight: bold;
     color: var(--color-texto);
-    border: 2px solid var(--color-bordes);
+    border: 2px solid var(--color-titulos-fondo);
     border-radius: 0.5rem;
-    padding: 0.5rem 0;
+    overflow: hidden;
 }
 
 /* Estilos racks*/
@@ -110,7 +122,7 @@ li, ul {
     display: flex;
     justify-content: center;
     width: 90%;
-    margin: 0 auto;
+    margin: 0.5rem auto;
     gap: 0.2rem;
 }
 
@@ -158,10 +170,29 @@ li, ul {
 }
 
 .contenedor-archivo {
-    border: 3px solid var(--color-bordes);
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-align: center;
+    color: #FFF;
+    background: var(--color-boton);
     border-radius: 0.5rem;
+    padding: 0.3rem 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
 }
 
+.contenedor-archivo:hover {
+    background: var(--color-boton-hover);
+}
+
+.btn-archivo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    cursor: pointer;
+}
 .seleccionado {
     fill: #a7c957;
 }

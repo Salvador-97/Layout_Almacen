@@ -10,7 +10,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
-    <title>Document</title>
+    <link rel="icon" type="image/svg" href="../static/svg/warehouse.svg">
+    <title>Layout LATAM A5</title>
+
 </head>
 
 <body class="pagina-principal">
@@ -5037,12 +5039,13 @@
     <div class="menu-informacion">
         <h1 class="titulo-layout"><img src="../static/svg/warehouse.svg" alt="" class="icono-titulo">LATAM A5</h1>
         <div class="info-general">
-            <h3 class="subtitulo"><img src="../static/svg/info.svg" alt="" class="icono-cajas">Información General</h3>
+            <h3 class="subtitulo"><img src="../static/svg/info.svg" alt="" class="icono-subtitulo">Información General</h3>
             <li class="lista-general">
                 <ul><img src="../static/svg/package.svg" alt="Total" class="icono-cajas"> Total: <span
                         id="total"></span></ul>
-                <ul><img src="../static/svg/package-plus.svg" alt="Disponibles" class="icono-cajas"> Disponibles: <span
-                        id="disponibles"></span></ul>
+                <ul><img src="../static/svg/package-plus.svg" alt="Disponibles" class="icono-cajas"> Disponibles:
+                    <span id="disponibles"></span>
+                </ul>
                 <ul><img src="../static/svg/package-check.svg" alt="Ocupadas" class="icono-cajas"> Ocupadas: <span
                         id="ocupadas"></span></ul>
                 <ul><img src="../static/svg/package-x.svg" alt="Ocupadas" class="icono-cajas"> Bloqueadas: <span
@@ -5050,7 +5053,7 @@
             </li>
         </div>
         <div class="info-rack">
-            <h3 class="subtitulo"><img src="../static/svg/shelving-unit.svg" alt="" class="icono-titulo">Rack: <span
+            <h3 class="subtitulo"><img src="../static/svg/layout-grid.svg" alt="" class="icono-subtitulo">Rack: <span
                     id="rack-seleccionado"></span></h3>
             <di class="columna-rack">
                 <div class="racks-columnas">
@@ -5144,8 +5147,8 @@
         </div>
         <div class="contenedor-archivo">
             <label for="archivoInventario" class="btn-archivo">
-                <i class="bi bi-file-earmark-excel"></i>
-                Cargar inventario
+                <img src="../static/svg/file-spreadsheet.svg" alt="" class="icono-subtitulo">
+                Cargar WMS
             </label>
 
             <input type="file" id="archivoInventario" accept=".xlsx" hidden>
