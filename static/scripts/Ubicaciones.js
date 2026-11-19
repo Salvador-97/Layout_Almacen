@@ -106,12 +106,13 @@ function consultarDatos(idRack) {
                 estado.textContent = "No disponible"
                 agregarClaseEstado(bahia, "noDisponible")
                 idUbicacion.textContent = ""
+                cajas.textContent = ""
                 return
             }
             
             agregarClaseEstado(bahia, bahiaEncontrada.Estado)
             estado.textContent = bahiaEncontrada.Estado
-            cajas.textContent = "Cajas"
+            //cajas.textContent = "Cajas"
             idUbicacion.textContent = bahiaEncontrada.UbicacionID
         })
     })

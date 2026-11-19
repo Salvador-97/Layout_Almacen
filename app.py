@@ -1,8 +1,24 @@
 import pandas as pd
+import os
+import sys
 from flask import Flask, render_template, jsonify, request
 from services.datos import obtenerInformacionRack, agregarEstadoCatalogo, obtenerInformacionGeneral
 
-app = Flask(__name__)
+def obtenerRutaBase():
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+
+    return os.path.dirname(os.path.abspath(__file__))
+
+BASE_DIR = obtenerRutaBase()
+RUTA_DATA = os.path.join(BASE_DIR, "data")
+RUTA_CATALOGO = os.path.join(RUTA_DATA, "Ubicaciones.xlsx")
+
+app = Flask(
+    __name__,
+    template_folder="templates",
+    static_folder="static"
+)
 # Inicializacion de variables globales
 inventario = None
 catalogoEstados = None
@@ -16,8 +32,8 @@ def main():
         render: Retorna la página de inicio.
     """
     global catalogo, bloqueadas
-    catalogo = pd.read_excel('data/Ubicaciones.xlsx', sheet_name="Catalogo")
-    bloqueadas = pd.read_excel('data/Ubicaciones.xlsx', sheet_name="Bloqueadas")
+    catalogo = pd.read_excel(RUTA_CATALOGO, sheet_name="Catalogo")
+    bloqueadas = pd.read_excel(RUTA_CATALOGO, sheet_name="Bloqueadas")
     
     return render_template("index.html")
 
