@@ -3,12 +3,18 @@ from flask import Flask, render_template, jsonify, request
 from services.datos import obtenerInformacionRack, agregarEstadoCatalogo, obtenerInformacionGeneral
 
 app = Flask(__name__)
+# Inicializacion de variables globales
 inventario = None
 catalogoEstados = None
 listaGeneral = None
 
 @app.route("/")
 def main():
+    """Carga los archivos del catalogo de ubicaciones y de ubicaciones bloqueadas al ingresar a la página.
+
+    Returns:
+        render: Retorna la página de inicio.
+    """
     global catalogo, bloqueadas
     catalogo = pd.read_excel('data/Ubicaciones.xlsx', sheet_name="Catalogo")
     bloqueadas = pd.read_excel('data/Ubicaciones.xlsx', sheet_name="Bloqueadas")
@@ -17,6 +23,12 @@ def main():
 
 @app.route("/api")
 def mainLayout():
+    """Carga la información general del estado del almacen, en caso de que no se haya cargado cargado
+    algún archivo de Excel manda un mensaje.
+
+    Returns:
+        array: Arreglo con la informacion de las ubicaciones.
+    """
     if listaGeneral is None:
         return jsonify({
             "error": "No hay base de datos"
@@ -25,6 +37,12 @@ def mainLayout():
 
 @app.route("/api/inventario", methods=["POST"])
 def cargarInventario():
+    """Cuando se carga un archivo de Excel se obtienen los resultados el inventario y a partir de ahí
+    se verifica el estado de las ubicaciones y el calculo de las ubicaciones,
+
+    Returns:
+        array: Arreglo con la informacion de las ubicaciones.
+    """
     global inventario, catalogoEstados, listaGeneral
     
     archivoWMS = request.files.get("archivoInventario")
@@ -50,6 +68,14 @@ def cargarInventario():
     
 @app.route("/api/<idRack>")
 def informacionRack(idRack):
+    """Se obtiene la información de un rack seleccionado por el usuario en el layout
+
+    Args:
+        idRack (String): Identificador del rack seleccionado.
+
+    Returns:
+        JSON: Información del rack.
+    """
     if inventario is None or catalogoEstados is None:
         return jsonify({
             "error": "Seleccione una base de datos..."

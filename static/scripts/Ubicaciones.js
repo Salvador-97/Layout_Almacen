@@ -2,7 +2,6 @@ const layout = document.querySelector("svg")
 let ubicacionSeleccionada = ""
 ordenarNumeroRacks()
 
-
 fetch(`/api`, {
     method: 'GET'
 })
