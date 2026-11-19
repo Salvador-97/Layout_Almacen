@@ -1,3 +1,5 @@
+import {informacionGeneral, ordenarNumeroRacks, agregarClaseEstado} from './Utilidades.js'
+
 const layout = document.querySelector("svg")
 let ubicacionSeleccionada = ""
 ordenarNumeroRacks()
@@ -22,7 +24,7 @@ fetch(`/api`, {
 const inputArchivo = document.getElementById("archivoInventario")
 
 inputArchivo.addEventListener("change", e => {
-    archivoWMS = inputArchivo.files[0]
+    const archivoWMS = inputArchivo.files[0]
     if (!archivoWMS) return
 
     const formulario = new FormData()
@@ -47,27 +49,9 @@ inputArchivo.addEventListener("change", e => {
     })
 })
 
-function informacionGeneral(informacion) {
-    const totalUbicaciones = informacion[0]
-    const ubicacionesDisponibles = informacion[1]
-    const ubicacionesOcupadas = informacion[2]
-    const ubicacionesBloqueadas = informacion[3]
-
-    const total = document.getElementById('total')
-    const disponibles = document.getElementById('disponibles')
-    const ocupadas = document.getElementById('ocupadas')
-    const bloqueadas = document.getElementById('bloqueadas')
-        
-    total.textContent = totalUbicaciones
-    disponibles.textContent = ubicacionesDisponibles
-    ocupadas.textContent = ubicacionesOcupadas
-    bloqueadas.textContent = ubicacionesBloqueadas
-}
-
 layout.addEventListener("click", event => {
     if (event.target.tagName === "rect") {
         if (ubicacionSeleccionada == "") {
-            console.log(ubicacionSeleccionada)
             ubicacionSeleccionada = event.target.id;
             const cuadro = document.getElementById(ubicacionSeleccionada)
             if (cuadro.classList.contains("seleccionado")) {
@@ -133,65 +117,5 @@ function consultarDatos(idRack) {
     })
     .catch(error => {
         console.error("Hubo un error:", error);
-    })
-}
-
-function agregarClaseEstado(bahia, estado) {
-    switch(estado){
-        case "Disponible":
-            bahia.classList.remove("bahia-vacia")
-            bahia.classList.remove("bahia-bloqueada")
-            bahia.classList.remove("bahia-noDisponible")
-            bahia.classList.remove("bahia-ocupada")
-            bahia.classList.add("bahia-disponible")
-            break
-        case "Vacia":
-            bahia.classList.remove("bahia-disponible")
-            bahia.classList.remove("bahia-bloqueada")
-            bahia.classList.remove("bahia-noDisponible")
-            bahia.classList.remove("bahia-ocupada")
-            bahia.classList.add("bahia-vacia")
-            break
-        case "Bloqueada":
-            bahia.classList.remove("bahia-vacia")
-            bahia.classList.remove("bahia-disponible")
-            bahia.classList.remove("bahia-noDisponible")
-            bahia.classList.remove("bahia-ocupada")
-            bahia.classList.add("bahia-bloqueada")
-            break
-        case "Ocupada":
-            bahia.classList.remove("bahia-vacia")
-            bahia.classList.remove("bahia-bloqueada")
-            bahia.classList.remove("bahia-disponible")
-            bahia.classList.remove("bahia-noDisponible")
-            bahia.classList.add("bahia-ocupada")
-            break
-        case "noDisponible":
-            bahia.classList.remove("bahia-vacia")
-            bahia.classList.remove("bahia-bloqueada")
-            bahia.classList.remove("bahia-disponible")
-            bahia.classList.remove("bahia-ocupada")
-            bahia.classList.add("bahia-noDisponible")
-            break
-    }
-}
-
-function ordenarNumeroRacks() {
-    const racks = document.querySelectorAll('.elementoRack')
-    
-    racks.forEach(rack => {
-        const rectangulo = rack.querySelector('.rectangulo')
-        const texto = rack.querySelector('.texto')
-
-        const x = parseFloat(rectangulo.getAttribute('x'))
-        const width = parseFloat(rectangulo.getAttribute('width'))
-        const y = parseFloat(rectangulo.getAttribute('y'))
-        const height = parseFloat(rectangulo.getAttribute('height'))
-
-        const centroX = x + (width / 2)
-        const centroY = y + (height - 18)
-
-        texto.setAttribute('x', centroX)
-        texto.setAttribute('y', centroY)
     })
 }
