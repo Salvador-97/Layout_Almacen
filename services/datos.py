@@ -42,15 +42,17 @@ def obtenerInformacionRack(idRack, inventario, catalogo):
     inventarioRack = inventario[
     inventario["cellNo"].str.startswith(idRack + "-")
     ]
+        
+    inventarioRename = inventarioRack.rename(columns={'Total Stock/总库存': 'Total', 'Available stock/可用库存': 'Disponible', 'Locked Inventory/锁定库存': 'Bloqueado'})
     
-    rackAgrupadoUbicaciones = inventarioRack.groupby('cellNo')[
+    rackAgrupadoUbicaciones = inventarioRename.groupby('cellNo')[
         [
-            'Total Stock/总库存', 
-            'Available stock/可用库存', 
-            'Locked Inventory/锁定库存'
+            'Total', 
+            'Disponible', 
+            'Bloqueado'
         ]
     ].sum()
-
+    
     rackCompleto = detalleRack.merge(
         rackAgrupadoUbicaciones,
         left_on="UbicacionID",
@@ -59,11 +61,10 @@ def obtenerInformacionRack(idRack, inventario, catalogo):
     )
 
     rackSinNulos = rackCompleto.fillna({
-    'Total Stock/总库存': 0,
-    'Available stock/可用库存': 0,
-    'Locked Inventory/锁定库存': 0
-        }
-    )
+        'Total': 0,
+        'Disponible': 0,
+        'Bloqueado': 0
+    })
     
     informacionRacks = rackSinNulos.to_dict('records')
     

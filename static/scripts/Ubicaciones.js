@@ -102,17 +102,17 @@ function consultarDatos(idRack) {
             const bahiaEncontrada = datos.find(rack => rack.Posicion == idBahia)
 
             if(!bahiaEncontrada){
-                console.log("No se encontro: ", bahia.id)
                 estado.textContent = "No disponible"
                 agregarClaseEstado(bahia, "noDisponible")
                 idUbicacion.textContent = ""
                 cajas.textContent = ""
                 return
             }
+
             
             agregarClaseEstado(bahia, bahiaEncontrada.Estado)
             estado.textContent = bahiaEncontrada.Estado
-            //cajas.textContent = "Cajas"
+            cajas.textContent = bahiaEncontrada.Disponible + " Cajas"
             idUbicacion.textContent = bahiaEncontrada.UbicacionID
         })
     })
@@ -120,3 +120,4 @@ function consultarDatos(idRack) {
         console.error("Hubo un error:", error);
     })
 }
+
