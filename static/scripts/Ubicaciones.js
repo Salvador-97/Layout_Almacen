@@ -90,6 +90,7 @@ function consultarDatos(idRack) {
         return response.json()
     })
     .then(datos => {
+        console.log(datos)
         const rackSeleccionado = document.getElementById('rack-seleccionado')
         rackSeleccionado.textContent = idRack
         const rackCompleto = document.querySelectorAll('.bahia')

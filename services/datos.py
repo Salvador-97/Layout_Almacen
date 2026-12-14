@@ -29,7 +29,11 @@ def agregarEstadoCatalogo(catalogo, inventario, bloqueadas) :
     # Agregar nueva columna
     catalogo["Estado"] = "Vacia"
     # Agregamos los estados
-    catalogo.loc[catalogo["UbicacionID"].isin(inventario["cellNo"]), "Estado"] = "Ocupada"
+    ubicacionesOcupadas = inventario.loc[
+        inventario["Available stock/可用库存"] > 0,
+        "cellNo"
+    ]
+    catalogo.loc[catalogo["UbicacionID"].isin(ubicacionesOcupadas), "Estado"] = "Ocupada"
     catalogo.loc[catalogo["UbicacionID"].isin(bloqueadas["UbicacionID"]), "Estado"] = "Bloqueada"
     
     return catalogo
