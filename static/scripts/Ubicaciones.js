@@ -109,7 +109,6 @@ function consultarDatos(idRack) {
                 return
             }
 
-            
             agregarClaseEstado(bahia, bahiaEncontrada.Estado)
             estado.textContent = bahiaEncontrada.Estado
             cajas.textContent = bahiaEncontrada.Disponible + " Cajas"
