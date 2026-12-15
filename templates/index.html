@@ -5044,7 +5044,10 @@
                 <ul><img src="../static/svg/package.svg" alt="Total" class="icono-cajas"> Total: <span
                         id="total"></span></ul>
                 <ul><img src="../static/svg/package-plus.svg" alt="Disponibles" class="icono-cajas"> Disponibles:
-                    <span id="disponibles"></span>
+                    <span id="disponibles"></span> 
+                    <button id="ubicaciones-libres">
+                        <img src="../static/svg/arrow-down-to-line.svg" alt="">
+                    </button>
                 </ul>
                 <ul><img src="../static/svg/package-check.svg" alt="Ocupadas" class="icono-cajas"> Ocupadas: <span
                         id="ocupadas"></span></ul>
@@ -5155,6 +5158,13 @@
         </div>
     </div>
     </div>
+    <dialog id="modal-ubicaciones">
+        <form>
+            <h2>Ubicaciones Disponibles</h2>
+            <button value="cancel">Cerrar</button>
+            <button value="confirm">Aceptar</button>
+        </form>
+    </dialog>
     <script src="../static/scripts/Ubicaciones.js" type="module"></script>
     <script src="../static/scripts/Utilidades.js" type="module"></script>
 </body>

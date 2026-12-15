@@ -74,3 +74,8 @@ export function agregarClaseEstado(bahia, estado) {
             break
     }
 }
+
+const abrirModal = document.getElementById('ubicaciones-libres')
+const modal = document.getElementById('modal-ubicaciones')
+
+abrirModal.addEventListener('click', () => modal.showModal())

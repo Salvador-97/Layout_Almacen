@@ -73,3 +73,10 @@ def obtenerInformacionRack(idRack, inventario, catalogo):
     informacionRacks = rackSinNulos.to_dict('records')
     
     return informacionRacks
+
+def ubicacionesVacias(catalogo, inventario, bloqueadas):
+    ubicacionesVacias = inventario.loc[
+            inventario["Available stock/可用库存"] == 0,
+            "cellNo"
+        ]
+    print()
