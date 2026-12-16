@@ -78,4 +78,21 @@ export function agregarClaseEstado(bahia, estado) {
 const abrirModal = document.getElementById('ubicaciones-libres')
 const modal = document.getElementById('modal-ubicaciones')
 
-abrirModal.addEventListener('click', () => modal.showModal())
+abrirModal.addEventListener('click', e => {
+    modal.showModal()
+    }
+)
+
+const listaUbicaciones = document.querySelector('.lista-ubicaciones')
+    listaUbicaciones.addEventListener('click', e => {
+        const elemento = e.target.closest('li');
+        fetch(`/api/ubicaciones/${elemento}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Error al leer WMS")
+            }
+            return response.json()
+        }).then(datos => {
+            console.log(datos)
+        })
+    })

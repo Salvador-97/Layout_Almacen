@@ -100,5 +100,10 @@ def informacionRack(idRack):
     informacion = obtenerInformacionRack(idRack, inventario, catalogoEstados)
     return jsonify(informacion)
 
+@app.route("/api/ubicaciones/<pasillo>")
+def obtenerUbicaciones(pasillo):
+    print("Pasillo: ", pasillo)
+    return jsonify("Obteniendo ubicaciones... ", pasillo)
+
 if __name__ == "__main__":
     app.run(debug=True)
