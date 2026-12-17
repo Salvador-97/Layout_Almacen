@@ -3,6 +3,7 @@ import os
 import sys
 from flask import Flask, render_template, jsonify, request
 from services.datos import obtenerInformacionRack, agregarEstadoCatalogo, obtenerInformacionGeneral
+from services.datos import ubicacionesVacias
 
 def obtenerRutaBase():
     if getattr(sys, "frozen", False):
@@ -103,7 +104,9 @@ def informacionRack(idRack):
 @app.route("/api/ubicaciones/<pasillo>")
 def obtenerUbicaciones(pasillo):
     print("Pasillo: ", pasillo)
-    return jsonify("Obteniendo ubicaciones... ", pasillo)
+    # Funcion que obtenga los pasillos que se le piden
+    ubicaciones = ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo)
+    return jsonify(ubicacionesVacias)
 
 if __name__ == "__main__":
     app.run(debug=True)

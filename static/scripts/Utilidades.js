@@ -86,7 +86,8 @@ abrirModal.addEventListener('click', e => {
 const listaUbicaciones = document.querySelector('.lista-ubicaciones')
     listaUbicaciones.addEventListener('click', e => {
         const elemento = e.target.closest('li');
-        fetch(`/api/ubicaciones/${elemento}`)
+        const pasillo = elemento.getAttribute('value')
+        fetch(`/api/ubicaciones/${pasillo}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error("Error al leer WMS")

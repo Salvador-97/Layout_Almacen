@@ -74,9 +74,10 @@ def obtenerInformacionRack(idRack, inventario, catalogo):
     
     return informacionRacks
 
-def ubicacionesVacias(catalogo, inventario, bloqueadas):
-    ubicacionesVacias = inventario.loc[
-            inventario["Available stock/可用库存"] == 0,
-            "cellNo"
-        ]
-    print()
+def ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo):
+    ubicacionesPasillo = catalogo.loc[
+        catalogo["Pasillo"] == pasillo,
+        ["UbicacionID"]
+    ]
+    print(ubicacionesVaciasWMS.head(10))
+    return ubicacionesVaciasWMS.to_dict('records')
