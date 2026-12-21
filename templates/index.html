@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../static/styles/rack.css">
+    <link rel="stylesheet" href="../static/styles/modal.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -5160,14 +5161,20 @@
     </div>
     <dialog id="modal-ubicaciones">
         <form method="dialog">
-            <h2>Ubicaciones Disponibles</h2>
+            <h2 class="titulo-modal">Ubicaciones Disponibles</h2>
             <ol class="lista-ubicaciones">
-                <li value="A01">A01</li>
-                <li value="all">Todas</li>
-                <li value="NA">Nivel A</li>
+                <li value="A01" class="btn-ubicaciones">A01</li>
+                <li value="A02" class="btn-ubicaciones">A02</li>
+                <li value="A03" class="btn-ubicaciones">A03</li>
+                <li value="A04" class="btn-ubicaciones">A04</li>
+                <li value="A05" class="btn-ubicaciones">A05</li>
+                <li value="A06" class="btn-ubicaciones">A06</li>
+                <li value="A07" class="btn-ubicaciones">A07</li>
+                <li value="A08" class="btn-ubicaciones">A08</li>
+                <li value="all" class="btn-ubicaciones">Todas</li>
+                <li value="NA" class="btn-ubicaciones">Nivel A</li>
             </ol>
-            <button value="cancel">Cerrar</button>
-            <button value="confirm">Aceptar</button>
+            <button value="cancel" class="btn-cerrar">Cerrar</button>
         </form>
     </dialog>
     <script src="../static/scripts/Ubicaciones.js" type="module"></script>

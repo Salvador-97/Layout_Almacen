@@ -1,6 +1,7 @@
 import pandas as pd
 import os
 import sys
+from datetime import datetime
 from flask import Flask, render_template, jsonify, request
 from services.datos import obtenerInformacionRack, agregarEstadoCatalogo, obtenerInformacionGeneral
 from services.datos import ubicacionesVacias
@@ -106,7 +107,13 @@ def obtenerUbicaciones(pasillo):
     print("Pasillo: ", pasillo)
     # Funcion que obtenga los pasillos que se le piden
     ubicaciones = ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo)
-    return jsonify(ubicacionesVacias)
+    ahora = datetime.now()
+    fecha_archivo = ahora.strftime("%Y%m%d_%H%M%S")
+    return jsonify({
+        "ubicaciones": ubicaciones,
+        "pasillo": pasillo,
+        "fecha": fecha_archivo
+    })
 
 if __name__ == "__main__":
     app.run(debug=True)

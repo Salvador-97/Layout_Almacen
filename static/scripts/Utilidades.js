@@ -94,6 +94,21 @@ const listaUbicaciones = document.querySelector('.lista-ubicaciones')
             }
             return response.json()
         }).then(datos => {
-            console.log(datos)
+            const textoTxt = datos.ubicaciones.join("\n");
+            descargarTXT("ubicaciones_vacias_" + datos.pasillo + "_" + datos.fecha + ".txt", textoTxt)
         })
     })
+
+function descargarTXT(nombreArchivo, datos){
+    const blob = new Blob([datos], { type: "text/plain;charset=utf-8" })
+    const url = URL.createObjectURL(blob)
+    const enlaceTemp = document.createElement('a')
+    enlaceTemp.href = url
+    enlaceTemp.download = nombreArchivo
+
+    document.body.appendChild(enlaceTemp)
+    enlaceTemp.click()
+    document.body.removeChild(enlaceTemp)
+
+    URL.revokeObjectURL(url)
+}

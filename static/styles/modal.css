@@ -1,0 +1,70 @@
+:root {
+    --color-boton-ubicaciones: #0284c7;
+    --color-letra: #ffffff;
+    --color-boton-ubicaciones-hover: #0369a1;
+    --color-cerrar: #dc2626;
+    --color-cerrar-hover: #b91c1c;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+dialog {
+    width: 40%;
+    margin: auto;
+    border-radius: 0.8rem;
+    border: none;
+}
+
+.titulo-modal {
+    text-align: center;
+    padding: 1rem;
+    color: var(--color-boton);
+}
+
+.lista-ubicaciones {
+    display: grid;
+    grid-template-columns: repeat(4, 5rem);
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+ol {
+    list-style-type: none;
+}
+
+.btn-ubicaciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-boton-ubicaciones);
+    border-radius: 0.2rem;
+    color: var(--color-letra);
+    padding: 0.5rem;
+    transition: 0.3s all ease-in;
+}
+
+.btn-ubicaciones:hover {
+    background: var(--color-boton-ubicaciones-hover);
+}
+
+.icono-ubicaciones {
+    width: 1rem;
+}
+
+.btn-cerrar {
+    background: var(--color-cerrar);
+    color: var(--color-letra);
+    padding: 0.5rem;
+    margin: 1rem auto;
+    border-radius: 0.2rem;
+    border: none;
+    transition: 0.3s all ease-in;
+}
+
+.btn-cerrar:hover {
+    background: var(--color-cerrar-hover);
+}

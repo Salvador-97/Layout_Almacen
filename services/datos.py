@@ -75,9 +75,26 @@ def obtenerInformacionRack(idRack, inventario, catalogo):
     return informacionRacks
 
 def ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo):
+    ubicacionesSinBloqueo = catalogo.loc[
+        (~catalogo["UbicacionID"].isin(bloqueadas["UbicacionID"])) & (catalogo["Estado"] == "Vacia")
+    ] 
     ubicacionesPasillo = catalogo.loc[
-        catalogo["Pasillo"] == pasillo,
-        ["UbicacionID"]
+        (catalogo["Pasillo"] == pasillo) & (catalogo["Nivel"] != "A"),
+        ["UbicacionID"] 
     ]
-    print(ubicacionesVaciasWMS.head(10))
-    return ubicacionesVaciasWMS.to_dict('records')
+
+    ubicacionesVaciasWMS = pd.merge(
+        ubicacionesSinBloqueo,
+        ubicacionesPasillo,
+        on="UbicacionID",
+        how="inner"
+    )
+
+    ubicacionesLibresWMS = inventario.loc[
+        inventario["Available stock/可用库存"] == 0,
+        "cellNo"
+    ]
+
+    listaUbicaciones = ubicacionesVaciasWMS["UbicacionID"].tolist()
+
+    return listaUbicaciones
