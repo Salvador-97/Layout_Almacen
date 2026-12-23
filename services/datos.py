@@ -80,12 +80,12 @@ def ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo):
     ]
     if(pasillo == "all"):
         ubicacionesPasillo = catalogo.loc[
-            (catalogo["Nivel"] != "A") & (catalogo["Altura Rack"] != "2"),
+            (catalogo["Nivel"] != "A") & (catalogo["Altura Rack"] != 2),
             ["UbicacionID"] 
         ]
     elif(pasillo == "NA"):
         ubicacionesPasillo = catalogo.loc[
-            (catalogo["Nivel"] == "A") & (catalogo["Altura Rack"] != "2"),
+            (catalogo["Nivel"] == "A") & (catalogo["Altura Rack"] != 2),
             ["UbicacionID"] 
         ]
     elif(pasillo == "2m"):
@@ -95,7 +95,7 @@ def ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo):
         ]
     else:
         ubicacionesPasillo = catalogo.loc[
-            (catalogo["Pasillo"] == pasillo) & (catalogo["Nivel"] != "A") & (catalogo["Altura Rack"] != "2"),
+            (catalogo["Pasillo"] == pasillo) & (catalogo["Nivel"] != "A") & (catalogo["Altura Rack"] != 2),
             ["UbicacionID"] 
         ]
 
