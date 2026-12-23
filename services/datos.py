@@ -77,11 +77,22 @@ def obtenerInformacionRack(idRack, inventario, catalogo):
 def ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo):
     ubicacionesSinBloqueo = catalogo.loc[
         (~catalogo["UbicacionID"].isin(bloqueadas["UbicacionID"])) & (catalogo["Estado"] == "Vacia")
-    ] 
-    ubicacionesPasillo = catalogo.loc[
-        (catalogo["Pasillo"] == pasillo) & (catalogo["Nivel"] != "A"),
-        ["UbicacionID"] 
     ]
+    if(pasillo == "all"):
+        ubicacionesPasillo = catalogo.loc[
+            catalogo["Nivel"] != "A",
+            ["UbicacionID"] 
+        ]
+    elif(pasillo == "NA"):
+        ubicacionesPasillo = catalogo.loc[
+            catalogo["Nivel"] == "A",
+            ["UbicacionID"] 
+        ]
+    else:
+        ubicacionesPasillo = catalogo.loc[
+            (catalogo["Pasillo"] == pasillo) & (catalogo["Nivel"] != "A"),
+            ["UbicacionID"] 
+        ]
 
     ubicacionesVaciasWMS = pd.merge(
         ubicacionesSinBloqueo,
