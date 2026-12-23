@@ -104,7 +104,6 @@ def informacionRack(idRack):
 
 @app.route("/api/ubicaciones/<pasillo>")
 def obtenerUbicaciones(pasillo):
-    print("Pasillo: ", pasillo)
     # Funcion que obtenga los pasillos que se le piden
     ubicaciones = ubicacionesVacias(catalogo, inventario, bloqueadas, pasillo)
     ahora = datetime.now()
